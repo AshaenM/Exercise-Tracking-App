@@ -4,4 +4,27 @@
     <string name="add_exercise">Add an exercise</string>
     <string name="view_exercises">View Your Exercises</string>
     <string name="weekly_stats">Your Weekly Statistics</string>
+    <string name="add_an_exercise">Add an Exercise</string>
+    <string-array name="exercise_types">
+        <item>Select Exercise</item>
+        <item>Run</item>
+        <item>Cycling</item>
+        <item>Weightlifting</item>
+    </string-array>
+    <string name="exercise_type">Exercise Type:</string>
+    <string name="duration">Duration:</string>
+    <string name="date">Date:</string>
+    <string name="location">Location:</string>
+    <string name="date_format">DD/MM/YYYY</string>
+    <string name="duration_hint">Enter in minutes</string>
+    <string name="location_hint">Enter location</string>
+    <string name="notes">Notes:</string>
+    <string name="notes_hint">Enter Notes</string>
+    <string name="save">Save</string>
+    <string name="reset">Reset</string>
+    <string name="permission_denied">Permission Denied</string>
+    <string name="no_address_found">No address found</string>
+    <string name="geocoder_fail">Geocoder service not available</string>
+    <string name="location_fail">Failed to get location</string>
+    <string name="location_text">Lat: %1$.2f, Lon: %2$.2f</string>
 </resources>

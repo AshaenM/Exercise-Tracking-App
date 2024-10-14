@@ -29,16 +29,21 @@ class MainActivity : AppCompatActivity() {
         weeklyStatisticsButton = findViewById(R.id.weekly_statistics_button)
 
         addExercisesButton.setOnClickListener{
-            val intent = Intent(this, AddExerciseForm::class.java)
+            val intent = Intent(this, bottomNavigationActivity::class.java)
+            intent.putExtra("fragmentName", "AddExercise")
             startActivity(intent)
         }
 
         viewExercisesButton.setOnClickListener{
-
+            val intent = Intent(this, bottomNavigationActivity::class.java)
+            intent.putExtra("fragmentName", "ViewExercises")
+            startActivity(intent)
         }
 
         weeklyStatisticsButton.setOnClickListener{
-
+            val intent = Intent(this, bottomNavigationActivity::class.java)
+            intent.putExtra("fragmentName", "Statistics")
+            startActivity(intent)
         }
     }
 }
