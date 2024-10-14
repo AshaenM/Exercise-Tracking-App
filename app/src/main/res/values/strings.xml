@@ -1,3 +1,7 @@
 <resources>
     <string name="app_name">Exercise Tracker</string>
+    <string name="home_welcome">Welcome Ashaen!</string>
+    <string name="add_exercise">Add an exercise</string>
+    <string name="view_exercises">View Your Exercises</string>
+    <string name="weekly_stats">Your Weekly Statistics</string>
 </resources>
