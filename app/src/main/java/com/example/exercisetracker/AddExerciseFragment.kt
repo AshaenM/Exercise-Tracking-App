@@ -1,8 +1,8 @@
 package com.example.exercisetracker
 
-import Exercise
-import ExerciseRoomDB
 import android.Manifest
+import android.annotation.SuppressLint
+import android.content.Context
 import android.location.Location
 import android.location.Geocoder
 import android.os.Bundle
@@ -20,12 +20,13 @@ import com.google.android.gms.location.FusedLocationProviderClient
 import com.google.android.gms.location.LocationServices
 import java.util.Locale
 import android.content.pm.PackageManager
+import android.view.MotionEvent
 import android.widget.Button
 import android.widget.Toast
-import androidx.lifecycle.lifecycleScope
-import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
 import java.util.Date
+import androidx.fragment.app.viewModels
+import android.view.inputmethod.InputMethodManager
 
 class AddExerciseFragment : Fragment() {
 
@@ -39,13 +40,36 @@ class AddExerciseFragment : Fragment() {
     private lateinit var saveButton : Button
     private lateinit var resetButton : Button
     private lateinit var database: ExerciseRoomDB
+    private val exerciseViewModel: ExerciseViewModel by viewModels {
+        ExerciseViewModelFactory((requireActivity().application as ExerciseTrackerApplication).repository)
+    }
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
         val view = inflater.inflate(R.layout.fragment_add_exercise, container, false)
-
+        view.setOnTouchListener { v, event ->
+            if (event.action == MotionEvent.ACTION_DOWN) {
+                if (durationInput.isFocused) {
+                    durationInput.clearFocus()
+                    hideKeyboard(v)
+                }
+                if (dateInput.isFocused) {
+                    dateInput.clearFocus()
+                    hideKeyboard(v)
+                }
+                if (locationInput.isFocused) {
+                    locationInput.clearFocus()
+                    hideKeyboard(v)
+                }
+                if (notesInput.isFocused) {
+                    notesInput.clearFocus()
+                    hideKeyboard(v)
+                }
+            }
+            false
+        }
         exerciseTypesDropdown = view.findViewById(R.id.exercise_types_dropdown)
         fusedLocationClient = LocationServices.getFusedLocationProviderClient(requireActivity())
         durationInput = view.findViewById(R.id.duration_input)
@@ -57,7 +81,7 @@ class AddExerciseFragment : Fragment() {
         try {
             database = ExerciseRoomDB.getDatabase(requireContext())
         } catch (e: Exception) {
-            e.printStackTrace() // Log the error
+            e.printStackTrace()
             Toast.makeText(requireContext(), "Failed to initialize DB: ${e.message}", Toast.LENGTH_SHORT).show()
         }
 
@@ -101,8 +125,23 @@ class AddExerciseFragment : Fragment() {
             return false
         }
 
+        if (durationInput.text.isNullOrEmpty()){
+            Toast.makeText(requireContext(), "Please ensure to include the duration", Toast.LENGTH_SHORT).show()
+            return false
+        }
+
+        if (dateInput.text.isNullOrEmpty()){
+            Toast.makeText(requireContext(), "Please ensure to include the date", Toast.LENGTH_SHORT).show()
+            return false
+        }
+
         if (!isValidDate(dateInput.text.toString())){
             Toast.makeText(requireContext(), "Please enter a valid date in DD/MM/YYYY format and before today", Toast.LENGTH_SHORT).show()
+            return false
+        }
+
+        if (locationInput.text.isNullOrEmpty()){
+            Toast.makeText(requireContext(), "Please ensure to include the location", Toast.LENGTH_SHORT).show()
             return false
         }
 
@@ -124,23 +163,17 @@ class AddExerciseFragment : Fragment() {
     }
 
     private fun saveData() {
-        try {
-            val exercise = Exercise(
-                name = exerciseTypesDropdown.selectedItem.toString(),
-                duration = durationInput.text.toString(),
-                date = dateInput.text.toString(),
-                location = locationInput.text.toString(),
-                notes = notesInput.text.toString()
-            )
-            lifecycleScope.launch {
-                database.exerciseDao().insert(exercise)
-            }
-        } catch (e: Exception) {
-            e.printStackTrace() // Log the exception
-            Toast.makeText(requireContext(), "Failed to save exercise: ${e.message}", Toast.LENGTH_SHORT).show()
-        }
+        val exercise = Exercise(
+            name = exerciseTypesDropdown.selectedItem.toString(),
+            duration = durationInput.text.toString(),
+            date = dateInput.text.toString(),
+            location = locationInput.text.toString(),
+            notes = notesInput.text.toString()
+        )
+        exerciseViewModel.insert(exercise)
+        Toast.makeText(requireContext(), "Your Exercise has successfully been record!", Toast.LENGTH_SHORT).show()
+        resetForm()
     }
-
 
     private fun setupExerciseTypesDropdown() {
         val adapter = object : ArrayAdapter<String>(requireContext(), android.R.layout.simple_spinner_item, resources.getStringArray(R.array.exercise_types)) {
@@ -213,4 +246,10 @@ class AddExerciseFragment : Fragment() {
             locationInput.setText(getString(R.string.location_fail))
         }
     }
+
+    private fun hideKeyboard(view: View) {
+        val inputMethodManager = requireActivity().getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
+        inputMethodManager.hideSoftInputFromWindow(view.windowToken, 0)
+    }
+
 }

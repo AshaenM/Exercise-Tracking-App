@@ -1,6 +1,7 @@
+package com.example.exercisetracker
+
 import androidx.room.Entity
 import androidx.room.PrimaryKey
-import java.sql.Date
 
 @Entity(tableName = "exercises")
 data class Exercise(

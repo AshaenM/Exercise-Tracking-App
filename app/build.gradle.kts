@@ -51,8 +51,20 @@ dependencies {
     implementation(libs.androidx.room.runtime)
     kapt(libs.androidx.room.compiler)
     implementation(libs.androidx.room.ktx)
+    implementation("androidx.room:room-ktx:2.6.1")
+    androidTestImplementation("androidx.room:room-testing:2.6.1")
 
+    implementation("androidx.lifecycle:lifecycle-extensions:2.2.0")
+    implementation("androidx.lifecycle:lifecycle-common-java8:2.8.6")
+    implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:2.8.6")
+
+    implementation(libs.jetbrains.kotlin.stdlib.jdk7.v1372)
+    api("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.4.1")
+
+    kapt(libs.compiler)
     testImplementation(libs.junit)
+
+    implementation("androidx.fragment:fragment-ktx:1.8.4")
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
 }

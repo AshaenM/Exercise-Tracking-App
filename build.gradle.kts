@@ -4,3 +4,9 @@ plugins {
     alias(libs.plugins.jetbrains.kotlin.android) apply false
     id("com.google.devtools.ksp") version "1.8.10-1.0.9" apply false
 }
+
+buildscript{
+    dependencies{
+        classpath("androidx.navigation.safeargs:androidx.navigation.safeargs.gradle.plugin:2.8.2")
+    }
+}

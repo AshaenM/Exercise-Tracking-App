@@ -1,3 +1,5 @@
+package com.example.exercisetracker
+
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
@@ -12,14 +14,18 @@ abstract class ExerciseRoomDB : RoomDatabase() {
         private var INSTANCE: ExerciseRoomDB? = null
 
         fun getDatabase(context: Context): ExerciseRoomDB {
-            return INSTANCE ?: synchronized(this) {
+            val tempInstance = INSTANCE
+            if (tempInstance !=null) {
+                return tempInstance
+            }
+            synchronized(this){
                 val instance = Room.databaseBuilder(
                     context.applicationContext,
                     ExerciseRoomDB::class.java,
                     "exercise_database"
                 ).build()
                 INSTANCE = instance
-                instance
+                return instance
             }
         }
     }
