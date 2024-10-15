@@ -17,8 +17,8 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContentProviderCompat.requireContext
 import androidx.core.content.ContextCompat
-import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.launch
 
@@ -115,6 +115,8 @@ class UpdateExerciseDetailsActivity : AppCompatActivity() {
             }
         }
 
+        setupExerciseTypesDropdown()
+
         // Button click listeners
         updateButton.setOnClickListener {
             if (validateData()){
@@ -183,6 +185,25 @@ class UpdateExerciseDetailsActivity : AppCompatActivity() {
                 break
             }
         }
+    }
+
+    private fun setupExerciseTypesDropdown() {
+        val adapter = object : ArrayAdapter<String>(this, android.R.layout.simple_spinner_item, resources.getStringArray(R.array.exercise_types)) {
+            override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
+                val view = super.getView(position, convertView, parent) as TextView
+                view.textSize = 24f
+                view.setTextColor(ContextCompat.getColor(this@UpdateExerciseDetailsActivity, R.color.white))
+                return view
+            }
+
+            override fun getDropDownView(position: Int, convertView: View?, parent: ViewGroup): View {
+                val view = super.getDropDownView(position, convertView, parent) as TextView
+                view.textSize = 24f
+                return view
+            }
+        }
+        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+        exerciseType.adapter = adapter
     }
 
     // Function to hide the keyboard
