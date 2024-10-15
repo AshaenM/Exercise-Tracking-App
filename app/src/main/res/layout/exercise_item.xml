@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
@@ -24,7 +25,7 @@
             android:layout_marginEnd="16dp" />
 
         <LinearLayout
-            android:layout_width="183dp"
+            android:layout_width="160dp"
             android:layout_height="match_parent"
             android:orientation="vertical">
 
@@ -45,7 +46,7 @@
         </LinearLayout>
 
         <LinearLayout
-            android:layout_width="82dp"
+            android:layout_width="50dp"
             android:layout_height="match_parent"
             android:orientation="vertical">
 
@@ -53,15 +54,22 @@
                 android:id="@+id/view_link"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:textColor="@android:color/black"
-                android:text="@string/view" />
+                android:text="@string/view"
+                android:textColor="@android:color/black" />
 
             <TextView
                 android:id="@+id/edit_link"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:textColor="@android:color/black"
-                android:text="@string/edit" />
+                android:text="@string/edit"
+                android:textColor="@android:color/black" />
         </LinearLayout>
+
+        <ImageView
+            android:id="@+id/delete_link"
+            android:layout_width="45dp"
+            android:layout_height="34dp"
+            android:layout_weight="1"
+            app:srcCompat="@drawable/baseline_delete_24" />
     </LinearLayout>
 </LinearLayout>
