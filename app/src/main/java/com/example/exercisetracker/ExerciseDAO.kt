@@ -12,7 +12,7 @@ import kotlinx.coroutines.flow.Flow
 interface ExerciseDao {
 
     @Query("SELECT * FROM exercises")
-    fun getAlphabetizedWords(): Flow<List<Exercise>>
+    fun getAlphabetizedExercises(): Flow<List<Exercise>>
 
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun insert(exercise: Exercise)
@@ -22,7 +22,7 @@ interface ExerciseDao {
 
     @Update
     suspend fun updateExercise(exercise: Exercise)
-    
+
     @Delete
     suspend fun deleteExercise(exercise: Exercise)
 }

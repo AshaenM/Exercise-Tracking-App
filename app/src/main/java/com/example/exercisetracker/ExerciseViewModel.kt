@@ -8,7 +8,7 @@ import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.launch
 
 class ExerciseViewModel(private val repository: ExerciseRepo) : ViewModel() {
-    val allWords: LiveData<List<Exercise>> = repository.allWords.asLiveData()
+    val allExercises: LiveData<List<Exercise>> = repository.allExercises.asLiveData()
 
     fun insert(exercise: Exercise) = viewModelScope.launch {
         repository.insert(exercise)

@@ -6,7 +6,7 @@ import kotlinx.coroutines.flow.Flow
 
 class ExerciseRepo(private val exerciseDao: ExerciseDao) {
 
-    val allWords: Flow<List<Exercise>> = exerciseDao.getAlphabetizedWords()
+    val allExercises: Flow<List<Exercise>> = exerciseDao.getAlphabetizedExercises()
 
     @Suppress("RedundantSuspendModifier")
     @WorkerThread
