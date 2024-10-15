@@ -27,4 +27,9 @@
     <string name="geocoder_fail">Geocoder service not available</string>
     <string name="location_fail">Failed to get location</string>
     <string name="location_text">Lat: %1$.2f, Lon: %2$.2f</string>
+    <string name="exercise_icon">Exercise Icon</string>
+    <string name="your_exercises">Your Exercises</string>
+    <string name="view"><u>View</u></string>
+    <string name="edit"><u>Edit</u></string>
+
 </resources>
