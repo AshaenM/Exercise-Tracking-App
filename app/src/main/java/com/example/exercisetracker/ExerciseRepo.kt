@@ -1,12 +1,15 @@
 package com.example.exercisetracker
 
 import androidx.annotation.WorkerThread
+import androidx.lifecycle.LiveData
 import kotlinx.coroutines.flow.Flow
 
 
 class ExerciseRepo(private val exerciseDao: ExerciseDao) {
 
-    val allExercises: Flow<List<Exercise>> = exerciseDao.getAlphabetizedExercises()
+    fun getAllExercisesAsLiveData(): LiveData<List<Exercise>> {
+        return exerciseDao.getAllExercisesAsLiveData()
+    }
 
     @Suppress("RedundantSuspendModifier")
     @WorkerThread

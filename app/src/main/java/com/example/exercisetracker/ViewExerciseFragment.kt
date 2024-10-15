@@ -8,6 +8,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
 import android.widget.TextView
+import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -24,6 +25,9 @@ class ViewExerciseFragment : Fragment() {
     private lateinit var recyclerView: RecyclerView
     private lateinit var exerciseList: MutableList<Exercise>
     private lateinit var exerciseDao: ExerciseDao
+    private val exerciseViewModel: ExerciseViewModel by viewModels {
+        ExerciseViewModelFactory((requireActivity().application as ExerciseTrackerApplication).repository)
+    }
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -52,19 +56,16 @@ class ViewExerciseFragment : Fragment() {
     }
 
     private fun loadExercisesFromDatabase() {
-        lifecycleScope.launch {
-            val exercisesFromDb = withContext(Dispatchers.IO) {
-                val database = ExerciseRoomDB.getDatabase(requireContext())
-                exerciseDao = database.exerciseDao()
-                exerciseDao.getAllExercises()
-                exerciseDao.getAllExercises().sortedByDescending {
-                    LocalDate.parse(it.date, DateTimeFormatter.ofPattern("dd/MM/yyyy"))
-                }
+        // Observe the LiveData from the ViewModel
+        exerciseViewModel.allExercises.observe(viewLifecycleOwner) { exercises ->
+            // Sort the exercises list when LiveData updates
+            val sortedExercises = exercises.sortedByDescending {
+                LocalDate.parse(it.date, DateTimeFormatter.ofPattern("dd/MM/yyyy"))
             }
 
             // Update the list and notify the adapter
             exerciseList.clear()
-            exerciseList.addAll(exercisesFromDb)
+            exerciseList.addAll(sortedExercises)
             exerciseAdapter.notifyDataSetChanged()
         }
     }

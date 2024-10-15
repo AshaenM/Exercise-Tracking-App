@@ -1,5 +1,6 @@
 package com.example.exercisetracker
 
+import androidx.lifecycle.LiveData
 import androidx.room.Dao
 import androidx.room.Delete
 import androidx.room.Insert
@@ -18,7 +19,7 @@ interface ExerciseDao {
     suspend fun insert(exercise: Exercise)
 
     @Query("SELECT * FROM exercises ORDER BY date ASC")
-    suspend fun getAllExercises(): List<Exercise>
+    fun getAllExercisesAsLiveData(): LiveData<List<Exercise>>
 
     @Update
     suspend fun updateExercise(exercise: Exercise)
