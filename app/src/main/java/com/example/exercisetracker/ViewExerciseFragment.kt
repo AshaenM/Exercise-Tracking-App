@@ -34,7 +34,7 @@ class ViewExerciseFragment : Fragment() {
         exerciseList = mutableListOf()
         exerciseAdapter = ExerciseAdapter(
             exerciseList,
-            onViewClicked = { exercise -> showExerciseDetails(exercise) },
+            onViewClicked = { _ -> },
             onEditClicked = { exercise -> editExercise(exercise) },
             onDeleteClicked = { exercise -> deleteExercise(exercise) }
         )
@@ -65,12 +65,8 @@ class ViewExerciseFragment : Fragment() {
         }
     }
 
-    private fun showExerciseDetails(exercise: Exercise) {
-
-    }
-
     private fun editExercise(exercise: Exercise) {
-        
+
     }
 
     private fun deleteExercise(exercise: Exercise) {

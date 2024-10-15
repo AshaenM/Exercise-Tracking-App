@@ -31,5 +31,6 @@
     <string name="your_exercises">Your Exercises</string>
     <string name="view"><u>View</u></string>
     <string name="edit"><u>Edit</u></string>
+    <string name="back">Back</string>
 
 </resources>

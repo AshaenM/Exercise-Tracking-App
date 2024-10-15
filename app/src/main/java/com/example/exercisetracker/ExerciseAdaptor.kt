@@ -1,5 +1,6 @@
 package com.example.exercisetracker
 
+import android.content.Intent
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -22,22 +23,35 @@ class ExerciseAdapter(
     override fun onBindViewHolder(holder: ExerciseViewHolder, position: Int) {
         val exercise = exerciseList[position]
         holder.bind(exercise, position + 1, onViewClicked, onEditClicked, onDeleteClicked)
+
+        holder.viewLink.setOnClickListener {
+            val context = holder.itemView.context
+            val intent = Intent(context, ExerciseDetailsActivity::class.java).apply {
+                putExtra("Exercise Number", position + 1)
+                putExtra("Exercise Type", exercise.name)
+                putExtra("Exercise Duration", exercise.duration)
+                putExtra("Exercise Date", exercise.date)
+                putExtra("Exercise Location", exercise.location)
+                putExtra("Exercise Notes", exercise.notes)
+            }
+            context.startActivity(intent)
+        }
     }
 
     override fun getItemCount(): Int = exerciseList.size
 
     class ExerciseViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
-        private val exerciseNumber: TextView = itemView.findViewById(R.id.exercise_id) // Assuming this is the TextView to show the number
+        private val exerciseNumber: TextView = itemView.findViewById(R.id.exercise_id)
         private val exerciseType: TextView = itemView.findViewById(R.id.exercise_type)
         private val exerciseDate: TextView = itemView.findViewById(R.id.exercise_date)
         private val exerciseIcon: ImageView = itemView.findViewById(R.id.exercise_icon)
-        private val viewLink: TextView = itemView.findViewById(R.id.view_link)
+        val viewLink: TextView = itemView.findViewById(R.id.view_link)
         private val editLink: TextView = itemView.findViewById(R.id.edit_link)
         val deleteLink: ImageView = itemView.findViewById(R.id.delete_link)
 
         fun bind(
             exercise: Exercise,
-            count: Int, // New parameter for the count
+            count: Int,
             onViewClicked: (Exercise) -> Unit,
             onEditClicked: (Exercise) -> Unit,
             onDeleteClicked: (Exercise) -> Unit

@@ -29,6 +29,7 @@
             android:name=".bottomNavigationActivity"
             android:windowSoftInputMode="adjustPan">
         </activity>
+        <activity android:name=".ExerciseDetailsActivity" />
     </application>
 
 </manifest>
