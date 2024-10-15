@@ -1,7 +1,6 @@
 package com.example.exercisetracker
 
 import android.Manifest
-import android.annotation.SuppressLint
 import android.content.Context
 import android.location.Location
 import android.location.Geocoder
@@ -72,11 +71,11 @@ class AddExerciseFragment : Fragment() {
         }
         exerciseTypesDropdown = view.findViewById(R.id.exercise_types_dropdown)
         fusedLocationClient = LocationServices.getFusedLocationProviderClient(requireActivity())
-        durationInput = view.findViewById(R.id.duration_input)
-        dateInput = view.findViewById(R.id.date_input)
-        notesInput = view.findViewById(R.id.notes_input)
-        locationInput = view.findViewById(R.id.location_input)
-        saveButton = view.findViewById(R.id.save_button)
+        durationInput = view.findViewById(R.id.exercise_duration_to_update)
+        dateInput = view.findViewById(R.id.date_to_update)
+        notesInput = view.findViewById(R.id.notes_to_update)
+        locationInput = view.findViewById(R.id.location_to_update)
+        saveButton = view.findViewById(R.id.update_button)
         resetButton = view.findViewById(R.id.reset_button)
         try {
             database = ExerciseRoomDB.getDatabase(requireContext())

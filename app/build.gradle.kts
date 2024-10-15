@@ -63,7 +63,7 @@ dependencies {
 
     kapt(libs.compiler)
     testImplementation(libs.junit)
-
+    implementation("com.google.android.material:material:1.12.0")
     implementation("androidx.fragment:fragment-ktx:1.8.4")
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)

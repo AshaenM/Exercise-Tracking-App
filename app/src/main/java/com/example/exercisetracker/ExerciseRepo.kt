@@ -13,4 +13,8 @@ class ExerciseRepo(private val exerciseDao: ExerciseDao) {
     suspend fun insert(exercise: Exercise) {
         exerciseDao.insert(exercise)
     }
+
+    suspend fun update(exercise: Exercise) {
+        exerciseDao.updateExercise(exercise)
+    }
 }

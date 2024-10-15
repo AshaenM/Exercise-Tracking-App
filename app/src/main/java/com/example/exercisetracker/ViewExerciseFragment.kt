@@ -1,13 +1,17 @@
 package com.example.exercisetracker
 
+import android.app.AlertDialog
 import android.os.Bundle
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Button
+import android.widget.TextView
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.google.android.material.snackbar.Snackbar
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -35,7 +39,7 @@ class ViewExerciseFragment : Fragment() {
         exerciseAdapter = ExerciseAdapter(
             exerciseList,
             onViewClicked = { _ -> },
-            onEditClicked = { exercise -> editExercise(exercise) },
+            onEditClicked = { _ -> },
             onDeleteClicked = { exercise -> deleteExercise(exercise) }
         )
 
@@ -65,21 +69,41 @@ class ViewExerciseFragment : Fragment() {
         }
     }
 
-    private fun editExercise(exercise: Exercise) {
-
-    }
-
     private fun deleteExercise(exercise: Exercise) {
-        lifecycleScope.launch {
-            withContext(Dispatchers.IO) {
-                exerciseDao.deleteExercise(exercise)
-            }
+        val inflater = LayoutInflater.from(requireContext())
+        val snackbarLayout = inflater.inflate(R.layout.confirmation_snackbar, null)
 
-            val position = exerciseList.indexOf(exercise)
-            if (position != -1) {
-                exerciseList.removeAt(position)
-                exerciseAdapter.notifyItemRemoved(position)
+        val snackbarText: TextView = snackbarLayout.findViewById(R.id.snackbar_text)
+        snackbarText.text = "Are you sure you want to delete this exercise?"
+
+        val cancelButton: Button = snackbarLayout.findViewById(R.id.cancel_button)
+        val confirmButton: Button = snackbarLayout.findViewById(R.id.confirm_button)
+
+        val dialog = AlertDialog.Builder(requireContext())
+            .setView(snackbarLayout)
+            .setCancelable(false)
+            .create()
+
+        dialog.show()
+
+        cancelButton.setOnClickListener {
+            dialog.dismiss()
+        }
+
+        confirmButton.setOnClickListener {
+            lifecycleScope.launch {
+                withContext(Dispatchers.IO) {
+                    exerciseDao.deleteExercise(exercise)
+                }
+
+                val position = exerciseList.indexOf(exercise)
+                if (position != -1) {
+                    exerciseList.removeAt(position)
+                    exerciseAdapter.notifyItemRemoved(position)
+                }
             }
+            dialog.dismiss()
         }
     }
+
 }

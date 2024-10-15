@@ -84,7 +84,7 @@
                 android:textSize="24sp" />
 
             <EditText
-                android:id="@+id/duration_input"
+                android:id="@+id/exercise_duration_to_update"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
@@ -114,7 +114,7 @@
                 android:textSize="24sp" />
 
             <EditText
-                android:id="@+id/date_input"
+                android:id="@+id/date_to_update"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
                 android:layout_weight="1"
@@ -144,7 +144,7 @@
                 android:textSize="24sp" />
 
             <EditText
-                android:id="@+id/location_input"
+                android:id="@+id/location_to_update"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
@@ -174,7 +174,7 @@
                 android:textSize="24sp" />
 
             <EditText
-                android:id="@+id/notes_input"
+                android:id="@+id/notes_to_update"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
@@ -206,7 +206,7 @@
         app:layout_constraintVertical_bias="0.307">
 
         <Button
-            android:id="@+id/save_button"
+            android:id="@+id/update_button"
             android:layout_width="149dp"
             android:layout_height="71dp"
             android:layout_marginBottom="16dp"

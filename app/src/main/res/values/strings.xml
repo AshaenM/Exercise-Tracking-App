@@ -21,6 +21,7 @@
     <string name="notes">Notes:</string>
     <string name="notes_hint">Enter Notes</string>
     <string name="save">Save</string>
+    <string name="update">Update</string>
     <string name="reset">Reset</string>
     <string name="permission_denied">Permission Denied</string>
     <string name="no_address_found">No address found</string>
@@ -32,5 +33,9 @@
     <string name="view"><u>View</u></string>
     <string name="edit"><u>Edit</u></string>
     <string name="back">Back</string>
-
+    <string-array name="exercise_types_update">
+        <item>Run</item>
+        <item>Cycling</item>
+        <item>Weightlifting</item>
+    </string-array>
 </resources>

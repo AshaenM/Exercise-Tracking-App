@@ -13,6 +13,10 @@ class ExerciseViewModel(private val repository: ExerciseRepo) : ViewModel() {
     fun insert(exercise: Exercise) = viewModelScope.launch {
         repository.insert(exercise)
     }
+
+    fun update(exercise: Exercise) = viewModelScope.launch {
+        repository.update(exercise)
+    }
 }
 
 class ExerciseViewModelFactory(private val repository: ExerciseRepo) : ViewModelProvider.Factory {

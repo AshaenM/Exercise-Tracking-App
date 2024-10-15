@@ -36,6 +36,20 @@ class ExerciseAdapter(
             }
             context.startActivity(intent)
         }
+
+        holder.editLink.setOnClickListener {
+            val context = holder.itemView.context
+            val intent = Intent(context, UpdateExerciseDetailsActivity::class.java).apply {
+                putExtra("Exercise ID", exercise.id)
+                putExtra("Exercise Number", position + 1)
+                putExtra("Exercise Type", exercise.name)
+                putExtra("Exercise Duration", exercise.duration)
+                putExtra("Exercise Date", exercise.date)
+                putExtra("Exercise Location", exercise.location)
+                putExtra("Exercise Notes", exercise.notes)
+            }
+            context.startActivity(intent)
+        }
     }
 
     override fun getItemCount(): Int = exerciseList.size
@@ -46,7 +60,7 @@ class ExerciseAdapter(
         private val exerciseDate: TextView = itemView.findViewById(R.id.exercise_date)
         private val exerciseIcon: ImageView = itemView.findViewById(R.id.exercise_icon)
         val viewLink: TextView = itemView.findViewById(R.id.view_link)
-        private val editLink: TextView = itemView.findViewById(R.id.edit_link)
+        val editLink: TextView = itemView.findViewById(R.id.edit_link)
         val deleteLink: ImageView = itemView.findViewById(R.id.delete_link)
 
         fun bind(

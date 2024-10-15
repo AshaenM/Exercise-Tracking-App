@@ -30,6 +30,9 @@
             android:windowSoftInputMode="adjustPan">
         </activity>
         <activity android:name=".ExerciseDetailsActivity" />
+        <activity
+            android:name=".UpdateExerciseDetailsActivity"
+            android:windowSoftInputMode="adjustPan" />
     </application>
 
 </manifest>
