@@ -21,6 +21,9 @@ interface ExerciseDao {
     @Query("SELECT * FROM exercises ORDER BY date ASC")
     fun getAllExercisesAsLiveData(): LiveData<List<Exercise>>
 
+    @Query("SELECT * FROM exercises WHERE date BETWEEN :startDate AND :endDate ORDER BY date DESC")
+    fun getExercisesFromLastSevenDays(startDate: String, endDate: String): LiveData<List<Exercise>>
+
     @Update
     suspend fun updateExercise(exercise: Exercise)
 

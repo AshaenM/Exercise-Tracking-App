@@ -11,6 +11,10 @@ class ExerciseRepo(private val exerciseDao: ExerciseDao) {
         return exerciseDao.getAllExercisesAsLiveData()
     }
 
+    fun getExercisesFromLastSevenDays(startDate: String, endDate: String): LiveData<List<Exercise>> {
+        return exerciseDao.getExercisesFromLastSevenDays(startDate, endDate)
+    }
+
     @Suppress("RedundantSuspendModifier")
     @WorkerThread
     suspend fun insert(exercise: Exercise) {

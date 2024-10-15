@@ -38,4 +38,12 @@
         <item>Cycling</item>
         <item>Weightlifting</item>
     </string-array>
+    <string name="your_weekly_stats">Your Weekly Stats</string>
+    <string name="date_range">Range:</string>
+    <string name="total_runs">Total Runs:</string>
+    <string name="total_run_duration">Total Run Duration:</string>
+    <string name="total_cycling_sessions">Total Cycling sessions:</string>
+    <string name="total_cycling_duration">Total Cycling Duration:</string>
+    <string name="total_weightlifting_sessions">Total Weightlifting Sessions:</string>
+    <string name="total_weightlifting_duration">Total Weightlifting Duration:</string>
 </resources>

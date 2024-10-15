@@ -19,6 +19,10 @@ class ExerciseViewModel(private val repository: ExerciseRepo) : ViewModel() {
             repository.update(exercise)
         }
     }
+
+    fun getExercisesFromLastSevenDays(startDate: String, endDate: String): LiveData<List<Exercise>> {
+        return repository.getExercisesFromLastSevenDays(startDate, endDate)
+    }
 }
 
 class ExerciseViewModelFactory(private val repository: ExerciseRepo) : ViewModelProvider.Factory {

@@ -188,7 +188,7 @@ class UpdateExerciseDetailsActivity : AppCompatActivity() {
     }
 
     private fun setupExerciseTypesDropdown() {
-        val adapter = object : ArrayAdapter<String>(this, android.R.layout.simple_spinner_item, resources.getStringArray(R.array.exercise_types)) {
+        val adapter = object : ArrayAdapter<String>(this, android.R.layout.simple_spinner_item, resources.getStringArray(R.array.exercise_types_update)) {
             override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
                 val view = super.getView(position, convertView, parent) as TextView
                 view.textSize = 24f
