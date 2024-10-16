@@ -115,7 +115,7 @@ class UpdateExerciseDetailsActivity : AppCompatActivity() {
             }
         }
 
-        setupExerciseTypesDropdown()
+        setupExerciseTypesDropdown(exerciseTypePassed ?: "")
 
         // Button click listeners
         updateButton.setOnClickListener {
@@ -187,8 +187,10 @@ class UpdateExerciseDetailsActivity : AppCompatActivity() {
         }
     }
 
-    private fun setupExerciseTypesDropdown() {
-        val adapter = object : ArrayAdapter<String>(this, android.R.layout.simple_spinner_item, resources.getStringArray(R.array.exercise_types_update)) {
+    private fun setupExerciseTypesDropdown(selectedExerciseType: String) {
+        val exerciseTypesArray = resources.getStringArray(R.array.exercise_types_update)
+
+        val adapter = object : ArrayAdapter<String>(this, android.R.layout.simple_spinner_item, exerciseTypesArray) {
             override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
                 val view = super.getView(position, convertView, parent) as TextView
                 view.textSize = 24f
@@ -202,9 +204,17 @@ class UpdateExerciseDetailsActivity : AppCompatActivity() {
                 return view
             }
         }
+
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
         exerciseType.adapter = adapter
+
+        // Set the selection based on the value retrieved from the database
+        val selectedPosition = exerciseTypesArray.indexOf(selectedExerciseType)
+        if (selectedPosition >= 0) {
+            exerciseType.setSelection(selectedPosition)
+        }
     }
+
 
     // Function to hide the keyboard
     private fun hideKeyboard(view: View) {
