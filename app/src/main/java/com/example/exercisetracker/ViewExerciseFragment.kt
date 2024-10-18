@@ -24,6 +24,7 @@ class ViewExerciseFragment : Fragment() {
     private lateinit var exerciseAdapter: ExerciseAdapter
     private lateinit var recyclerView: RecyclerView
     private lateinit var exerciseList: MutableList<Exercise>
+    private lateinit var emptyMessage: TextView
     private val exerciseViewModel: ExerciseViewModel by viewModels {
         ExerciseViewModelFactory((requireActivity().application as ExerciseTrackerApplication).repository)
     }
@@ -48,6 +49,8 @@ class ViewExerciseFragment : Fragment() {
 
         recyclerView.adapter = exerciseAdapter
 
+        emptyMessage = view.findViewById(R.id.empty_message)
+
         // Load exercises from the database
         loadExercisesFromDatabase()
 
@@ -66,6 +69,15 @@ class ViewExerciseFragment : Fragment() {
             exerciseList.clear()
             exerciseList.addAll(sortedExercises)
             exerciseAdapter.notifyDataSetChanged()
+
+            // Check if the list is empty and toggle visibility of the empty message
+            if (exerciseList.isEmpty()) {
+                emptyMessage.visibility = View.VISIBLE
+                recyclerView.visibility = View.GONE // Hide RecyclerView
+            } else {
+                emptyMessage.visibility = View.GONE
+                recyclerView.visibility = View.VISIBLE // Show RecyclerView
+            }
         }
     }
 

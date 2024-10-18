@@ -46,4 +46,5 @@
     <string name="total_cycling_duration">Total Cycling Duration:</string>
     <string name="total_weightlifting_sessions">Total Weightlifting Sessions:</string>
     <string name="total_weightlifting_duration">Total Weightlifting Duration:</string>
+    <string name="no_exercises">To get started, add your first exercise!</string>
 </resources>
