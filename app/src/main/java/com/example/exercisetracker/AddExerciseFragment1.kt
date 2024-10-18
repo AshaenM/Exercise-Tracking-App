@@ -134,13 +134,18 @@ class AddExerciseFragment1 : Fragment() {
     }
 
     private fun isValidDate(date: String): Boolean {
-        val dateFormat = SimpleDateFormat("dd/MM/yyyy")
+        if (date.length != 10) {
+            return false
+        }
+
+        val dateFormat = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault())
         dateFormat.isLenient = false
 
         return try {
             val enteredDate: Date = dateFormat.parse(date) ?: return false
             val today = Date()
 
+            // Ensure the entered date is before today
             enteredDate.before(today)
         } catch (e: Exception) {
             false

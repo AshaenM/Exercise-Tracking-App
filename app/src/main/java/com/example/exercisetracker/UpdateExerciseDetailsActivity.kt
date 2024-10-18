@@ -99,7 +99,10 @@ class UpdateExerciseDetailsActivity : AppCompatActivity() {
 
         // Initially disable buttons
         updateButton.isEnabled = false
+        updateButton.setTextColor(ContextCompat.getColor(this, R.color.disabled))
         resetButton.isEnabled = false
+        resetButton.setTextColor(ContextCompat.getColor(this, R.color.disabled))
+
 
         // Add TextWatchers to EditTexts
         addTextWatchers()
@@ -163,6 +166,14 @@ class UpdateExerciseDetailsActivity : AppCompatActivity() {
         val hasChanged = originalValues.any { it.value != currentValues[it.key] }
         updateButton.isEnabled = hasChanged
         resetButton.isEnabled = hasChanged
+        if (hasChanged){
+            updateButton.setTextColor(ContextCompat.getColor(this, R.color.white))
+            resetButton.setTextColor(ContextCompat.getColor(this, R.color.white))
+        }
+        else{
+            updateButton.setTextColor(ContextCompat.getColor(this, R.color.disabled))
+            resetButton.setTextColor(ContextCompat.getColor(this, R.color.disabled))
+        }
     }
 
     // Function to reset fields
@@ -173,7 +184,10 @@ class UpdateExerciseDetailsActivity : AppCompatActivity() {
         exerciseNotes.setText(originalValues["notes"])
         setSpinnerSelection(originalValues["type"] ?: "")
         updateButton.isEnabled = false
+        updateButton.setTextColor(ContextCompat.getColor(this, R.color.disabled))
         resetButton.isEnabled = false
+        resetButton.setTextColor(ContextCompat.getColor(this, R.color.disabled))
+
     }
 
     // Function to set the spinner selection
