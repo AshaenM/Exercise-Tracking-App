@@ -24,4 +24,8 @@ class ExerciseRepo(private val exerciseDao: ExerciseDao) {
     suspend fun update(exercise: Exercise) {
         exerciseDao.updateExercise(exercise)
     }
+
+    suspend fun delete(exercise: Exercise) {
+        exerciseDao.deleteExercise(exercise)
+    }
 }

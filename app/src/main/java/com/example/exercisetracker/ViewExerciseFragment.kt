@@ -24,7 +24,6 @@ class ViewExerciseFragment : Fragment() {
     private lateinit var exerciseAdapter: ExerciseAdapter
     private lateinit var recyclerView: RecyclerView
     private lateinit var exerciseList: MutableList<Exercise>
-    private lateinit var exerciseDao: ExerciseDao
     private val exerciseViewModel: ExerciseViewModel by viewModels {
         ExerciseViewModelFactory((requireActivity().application as ExerciseTrackerApplication).repository)
     }
@@ -94,7 +93,7 @@ class ViewExerciseFragment : Fragment() {
         confirmButton.setOnClickListener {
             lifecycleScope.launch {
                 withContext(Dispatchers.IO) {
-                    exerciseDao.deleteExercise(exercise)
+                    exerciseViewModel.delete(exercise)
                 }
 
                 val position = exerciseList.indexOf(exercise)

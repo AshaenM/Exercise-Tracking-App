@@ -20,6 +20,12 @@ class ExerciseViewModel(private val repository: ExerciseRepo) : ViewModel() {
         }
     }
 
+    fun delete(exercise: Exercise) = viewModelScope.launch {
+        viewModelScope.launch {
+            repository.delete(exercise)
+        }
+    }
+
     fun getExercisesFromLastSevenDays(startDate: String, endDate: String): LiveData<List<Exercise>> {
         return repository.getExercisesFromLastSevenDays(startDate, endDate)
     }
