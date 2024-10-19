@@ -161,7 +161,7 @@ class AddExerciseFragment1 : Fragment() {
             notes = notesInput.text.toString()
         )
         exerciseViewModel.insert(exercise)
-        Toast.makeText(requireContext(), "Your Exercise has successfully been record!", Toast.LENGTH_SHORT).show()
+        Toast.makeText(requireContext(), "Your Exercise has successfully been recorded!", Toast.LENGTH_SHORT).show()
         resetForm()
     }
 

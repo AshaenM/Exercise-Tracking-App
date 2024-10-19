@@ -49,6 +49,7 @@ dependencies {
     implementation(libs.androidx.constraintlayout)
     implementation(libs.play.services.location)
     implementation(libs.androidx.room.runtime)
+    implementation(libs.androidx.uiautomator)
     androidTestImplementation(libs.androidx.rules)
     kapt(libs.androidx.room.compiler)
     implementation(libs.androidx.room.ktx)

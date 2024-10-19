@@ -13,9 +13,6 @@
         </DropdownSelection>
         <DialogSelection />
       </SelectionState>
-      <SelectionState runConfigName="MainActivityTest">
-        <option name="selectionMode" value="DROPDOWN" />
-      </SelectionState>
       <SelectionState runConfigName="CRUD_Test">
         <option name="selectionMode" value="DROPDOWN" />
         <DropdownSelection timestamp="2024-10-19T03:13:19.577669100Z">
@@ -34,6 +31,9 @@
         <option name="selectionMode" value="DROPDOWN" />
       </SelectionState>
       <SelectionState runConfigName="CRUDTest">
+        <option name="selectionMode" value="DROPDOWN" />
+      </SelectionState>
+      <SelectionState runConfigName="GeneralUI">
         <option name="selectionMode" value="DROPDOWN" />
       </SelectionState>
     </selectionStates>
