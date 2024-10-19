@@ -24,31 +24,13 @@ class ExerciseAdapter(
         val exercise = exerciseList[position]
         holder.bind(exercise, position + 1, onViewClicked, onEditClicked, onDeleteClicked)
 
+        // Click listeners
         holder.viewLink.setOnClickListener {
-            val context = holder.itemView.context
-            val intent = Intent(context, ExerciseDetailsActivity::class.java).apply {
-                putExtra("Exercise Number", position + 1)
-                putExtra("Exercise Type", exercise.name)
-                putExtra("Exercise Duration", exercise.duration)
-                putExtra("Exercise Date", exercise.date)
-                putExtra("Exercise Location", exercise.location)
-                putExtra("Exercise Notes", exercise.notes)
-            }
-            context.startActivity(intent)
+            navigateToDetailsActivity(holder, exercise, position)
         }
 
         holder.editLink.setOnClickListener {
-            val context = holder.itemView.context
-            val intent = Intent(context, UpdateExerciseDetailsActivity::class.java).apply {
-                putExtra("Exercise ID", exercise.id)
-                putExtra("Exercise Number", position + 1)
-                putExtra("Exercise Type", exercise.name)
-                putExtra("Exercise Duration", exercise.duration)
-                putExtra("Exercise Date", exercise.date)
-                putExtra("Exercise Location", exercise.location)
-                putExtra("Exercise Notes", exercise.notes)
-            }
-            context.startActivity(intent)
+            navigateToUpdateActivity(holder, exercise, position)
         }
     }
 
@@ -81,6 +63,7 @@ class ExerciseAdapter(
             deleteLink.setOnClickListener { onDeleteClicked(exercise) }
         }
 
+        // Returns the relevant image based on the exercise type
         private fun selectImage(exerciseType: String): Int {
             return when (exerciseType) {
                 "Run" -> R.drawable.baseline_directions_run_24
@@ -88,6 +71,35 @@ class ExerciseAdapter(
                 else -> R.drawable.weighlifting
             }
         }
+    }
+
+    // Intent with relevant details to the next activity to view details
+    private fun navigateToDetailsActivity(holder: ExerciseViewHolder, exercise: Exercise, position: Int) {
+        val context = holder.itemView.context
+        val intent = Intent(context, ExerciseDetailsActivity::class.java).apply {
+            putExtra("Exercise Number", position + 1)
+            putExtra("Exercise Type", exercise.name)
+            putExtra("Exercise Duration", exercise.duration)
+            putExtra("Exercise Date", exercise.date)
+            putExtra("Exercise Location", exercise.location)
+            putExtra("Exercise Notes", exercise.notes)
+        }
+        context.startActivity(intent)
+    }
+
+    // Intent with relevant details to the next activity to update details
+    private fun navigateToUpdateActivity(holder: ExerciseViewHolder, exercise: Exercise, position: Int) {
+        val context = holder.itemView.context
+        val intent = Intent(context, UpdateExerciseDetailsActivity::class.java).apply {
+            putExtra("Exercise ID", exercise.id)
+            putExtra("Exercise Number", position + 1)
+            putExtra("Exercise Type", exercise.name)
+            putExtra("Exercise Duration", exercise.duration)
+            putExtra("Exercise Date", exercise.date)
+            putExtra("Exercise Location", exercise.location)
+            putExtra("Exercise Notes", exercise.notes)
+        }
+        context.startActivity(intent)
     }
 }
 

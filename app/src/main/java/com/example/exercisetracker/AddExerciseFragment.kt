@@ -2,42 +2,47 @@ package com.example.exercisetracker
 
 import android.Manifest
 import android.content.Context
-import android.location.Location
 import android.location.Geocoder
+import android.location.Location
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.view.MotionEvent
 import android.widget.ArrayAdapter
+import android.widget.Button
 import android.widget.EditText
 import android.widget.Spinner
 import android.widget.TextView
+import android.widget.Toast
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.viewModels
 import com.google.android.gms.location.FusedLocationProviderClient
 import com.google.android.gms.location.LocationServices
-import java.util.Locale
-import android.content.pm.PackageManager
-import android.view.MotionEvent
-import android.widget.Button
-import android.widget.Toast
 import java.text.SimpleDateFormat
 import java.util.Date
-import androidx.fragment.app.viewModels
+import java.util.Locale
+import android.content.pm.PackageManager
 import android.view.inputmethod.InputMethodManager
 
 class AddExerciseFragment : Fragment() {
 
     private lateinit var exerciseTypesDropdown: Spinner
     private lateinit var fusedLocationClient: FusedLocationProviderClient
-    private val LOCATION_PERMISSION_REQUEST_CODE = 1
-    private lateinit var durationInput : EditText
-    private lateinit var dateInput : EditText
+
+    private val LOCATION_PERMISSION_REQUEST_CODE = 1 // Request code for location permissions
+
+    // UI elements
+    private lateinit var durationInput: EditText
+    private lateinit var dateInput: EditText
     private lateinit var locationInput: EditText
-    private lateinit var notesInput : EditText
-    private lateinit var saveButton : Button
-    private lateinit var resetButton : Button
+    private lateinit var notesInput: EditText
+    private lateinit var saveButton: Button
+    private lateinit var resetButton: Button
+
+    // Database and ViewModel
     private lateinit var database: ExerciseRoomDB
     private val exerciseViewModel: ExerciseViewModel by viewModels {
         ExerciseViewModelFactory((requireActivity().application as ExerciseTrackerApplication).repository)
@@ -48,27 +53,19 @@ class AddExerciseFragment : Fragment() {
         savedInstanceState: Bundle?
     ): View? {
         val view = inflater.inflate(R.layout.fragment_add_exercise, container, false)
+
+        // Hide keyboard when touching outside EditText fields
         view.setOnTouchListener { v, event ->
             if (event.action == MotionEvent.ACTION_DOWN) {
-                if (durationInput.isFocused) {
-                    durationInput.clearFocus()
-                    hideKeyboard(v)
-                }
-                if (dateInput.isFocused) {
-                    dateInput.clearFocus()
-                    hideKeyboard(v)
-                }
-                if (locationInput.isFocused) {
-                    locationInput.clearFocus()
-                    hideKeyboard(v)
-                }
-                if (notesInput.isFocused) {
-                    notesInput.clearFocus()
-                    hideKeyboard(v)
-                }
+                hideKeyboardIfFocused(durationInput, v)
+                hideKeyboardIfFocused(dateInput, v)
+                hideKeyboardIfFocused(locationInput, v)
+                hideKeyboardIfFocused(notesInput, v)
             }
             false
         }
+
+        // Initialize the UI components
         exerciseTypesDropdown = view.findViewById(R.id.exercise_types_dropdown)
         fusedLocationClient = LocationServices.getFusedLocationProviderClient(requireActivity())
         durationInput = view.findViewById(R.id.exercise_duration_to_update)
@@ -77,26 +74,56 @@ class AddExerciseFragment : Fragment() {
         locationInput = view.findViewById(R.id.location_to_update)
         saveButton = view.findViewById(R.id.update_button)
         resetButton = view.findViewById(R.id.reset_button)
+
+        // Initialize database
+        initializeDatabase()
+
+        // Set up button click listeners
+        setupButtonListeners()
+
+        // Check for location permissions and get the current location
+        requestLocationPermission()
+
+        // Setup the exercise types dropdown
+        setupExerciseTypesDropdown()
+
+        return view
+    }
+
+    // Helper function to hide keyboard if a view is focused
+    private fun hideKeyboardIfFocused(input: EditText, view: View) {
+        if (input.isFocused) {
+            input.clearFocus()
+            hideKeyboard(view)
+        }
+    }
+
+    // Initialize the database
+    private fun initializeDatabase() {
         try {
             database = ExerciseRoomDB.getDatabase(requireContext())
         } catch (e: Exception) {
             e.printStackTrace()
             Toast.makeText(requireContext(), "Failed to initialize DB: ${e.message}", Toast.LENGTH_SHORT).show()
         }
+    }
 
-        saveButton.setOnClickListener{
-            if (validateData()){
+    // Setup button click listeners
+    private fun setupButtonListeners() {
+        saveButton.setOnClickListener {
+            if (validateData()) {
                 saveData()
             }
         }
 
-        resetButton.setOnClickListener{
+        resetButton.setOnClickListener {
             resetForm()
         }
+    }
 
-        if (ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.ACCESS_FINE_LOCATION)
-            != PackageManager.PERMISSION_GRANTED
-        ) {
+    // Request location permissions if not granted
+    private fun requestLocationPermission() {
+        if (ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
             requestPermissions(
                 arrayOf(Manifest.permission.ACCESS_FINE_LOCATION),
                 LOCATION_PERMISSION_REQUEST_CODE
@@ -104,11 +131,9 @@ class AddExerciseFragment : Fragment() {
         } else {
             getCurrentLocation()
         }
-
-        setupExerciseTypesDropdown()
-        return view
     }
 
+    // Reset the form fields
     private fun resetForm() {
         exerciseTypesDropdown.setSelection(0)
         durationInput.text.clear()
@@ -117,36 +142,36 @@ class AddExerciseFragment : Fragment() {
         notesInput.text.clear()
     }
 
+    // Validate input data before saving
     private fun validateData(): Boolean {
+        // Check if exercise type is selected
         val selectedItem = exerciseTypesDropdown.selectedItem.toString()
-        if (selectedItem == "Select Exercise"){
+        if (selectedItem == "Select Exercise") {
             Toast.makeText(requireContext(), "Please select an exercise type", Toast.LENGTH_SHORT).show()
             return false
         }
 
-        if (durationInput.text.isNullOrEmpty()){
+        // Validate other input fields
+        if (durationInput.text.isNullOrEmpty()) {
             Toast.makeText(requireContext(), "Please ensure to include the duration", Toast.LENGTH_SHORT).show()
             return false
         }
-
-        if (dateInput.text.isNullOrEmpty()){
+        if (dateInput.text.isNullOrEmpty()) {
             Toast.makeText(requireContext(), "Please ensure to include the date", Toast.LENGTH_SHORT).show()
             return false
         }
-
-        if (!isValidDate(dateInput.text.toString())){
+        if (!isValidDate(dateInput.text.toString())) {
             Toast.makeText(requireContext(), "Please enter a valid date in DD/MM/YYYY format and before today", Toast.LENGTH_SHORT).show()
             return false
         }
-
-        if (locationInput.text.isNullOrEmpty()){
+        if (locationInput.text.isNullOrEmpty()) {
             Toast.makeText(requireContext(), "Please ensure to include the location", Toast.LENGTH_SHORT).show()
             return false
         }
-
         return true
     }
 
+    // Validate date format and check if it is before today
     private fun isValidDate(date: String): Boolean {
         if (date.length != 10) {
             return false
@@ -166,7 +191,7 @@ class AddExerciseFragment : Fragment() {
         }
     }
 
-
+    // Save exercise data to the database
     private fun saveData() {
         val exercise = Exercise(
             name = exerciseTypesDropdown.selectedItem.toString(),
@@ -180,8 +205,13 @@ class AddExerciseFragment : Fragment() {
         resetForm()
     }
 
+    // Setup the dropdown for exercise types
     private fun setupExerciseTypesDropdown() {
-        val adapter = object : ArrayAdapter<String>(requireContext(), android.R.layout.simple_spinner_item, resources.getStringArray(R.array.exercise_types)) {
+        val adapter = object : ArrayAdapter<String>(
+            requireContext(),
+            android.R.layout.simple_spinner_item,
+            resources.getStringArray(R.array.exercise_types)
+        ) {
             override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
                 val view = super.getView(position, convertView, parent) as TextView
                 view.textSize = 24f
@@ -199,6 +229,7 @@ class AddExerciseFragment : Fragment() {
         exerciseTypesDropdown.adapter = adapter
     }
 
+    // Handle the result of the location permission request
     override fun onRequestPermissionsResult(
         requestCode: Int,
         permissions: Array<String>,
@@ -214,6 +245,7 @@ class AddExerciseFragment : Fragment() {
         }
     }
 
+    // Get the current location and display it in the location input field
     private fun getCurrentLocation() {
         if (ActivityCompat.checkSelfPermission(requireContext(), Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
             return
@@ -230,13 +262,11 @@ class AddExerciseFragment : Fragment() {
                     val geocoder = Geocoder(requireContext(), Locale.getDefault())
                     try {
                         val addresses = geocoder.getFromLocation(latitude, longitude, 1)
-                        if (addresses != null) {
-                            if (addresses.isNotEmpty()) {
-                                val locationName = addresses[0].locality ?: "Location Name Not Found"
-                                locationInput.setText(locationName)
-                            } else {
-                                locationInput.setText(getString(R.string.no_address_found))
-                            }
+                        if (addresses != null && addresses.isNotEmpty()) {
+                            val locationName = addresses[0].locality ?: "Location Name Not Found"
+                            locationInput.setText(locationName)
+                        } else {
+                            locationInput.setText(getString(R.string.no_address_found))
                         }
                     } catch (e: Exception) {
                         locationInput.setText(getString(R.string.geocoder_fail))
@@ -252,9 +282,9 @@ class AddExerciseFragment : Fragment() {
         }
     }
 
+    // Hide the keyboard
     private fun hideKeyboard(view: View) {
         val inputMethodManager = requireActivity().getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
         inputMethodManager.hideSoftInputFromWindow(view.windowToken, 0)
     }
-
 }

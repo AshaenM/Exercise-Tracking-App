@@ -1,5 +1,6 @@
 package com.example.exercisetracker
 
+import android.icu.util.Currency
 import android.os.Bundle
 import android.util.Log
 import androidx.appcompat.app.AppCompatActivity
@@ -18,10 +19,21 @@ class bottomNavigationActivity : AppCompatActivity() {
         binding = BottomNavigationActivityBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
+        // Retrieve the fragment name from the intent
         val fragmentName = intent.getStringExtra("fragmentName")
 
+        // Get the current fragment
         val currentFragment = supportFragmentManager.findFragmentById(R.id.frameLayout)
 
+        // Update the fragment displayed
+        displayFragment(fragmentName, currentFragment)
+
+        // Set up the bottom navigation item selected listener
+        setupBottomNavigation()
+    }
+
+    // Display the appropriate fragment based on the intent or default to AddExercise
+    private fun displayFragment(fragmentName : String?, currentFragment: Fragment?) {
         when (fragmentName) {
             "AddExercise" -> {
                 if (currentFragment !is AddExerciseFragment) {
@@ -44,7 +56,10 @@ class bottomNavigationActivity : AppCompatActivity() {
                 }
             }
         }
+    }
 
+    // Set up bottom navigation item selection
+    private fun setupBottomNavigation() {
         binding.bottomNavigationView.setOnItemSelectedListener { item ->
             when (item.itemId) {
                 R.id.add_exercise_nav -> replaceFragment(AddExerciseFragment(), R.id.add_exercise_nav)
@@ -56,6 +71,7 @@ class bottomNavigationActivity : AppCompatActivity() {
         }
     }
 
+    // Replace the current fragment with the selected fragment
     private fun replaceFragment(fragment: Fragment, id: Int){
         if (firstFragmentCall){
             binding.bottomNavigationView.selectedItemId = id

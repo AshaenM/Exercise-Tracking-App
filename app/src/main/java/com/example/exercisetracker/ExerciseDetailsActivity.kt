@@ -1,6 +1,5 @@
 package com.example.exercisetracker
 
-import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
 import android.widget.TextView
@@ -20,6 +19,7 @@ class ExerciseDetailsActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_exercise_details)
 
+        // Initialize UI elements
         exerciseDetailsHeading = findViewById(R.id.exercise_details_heading)
         exerciseType = findViewById(R.id.exercise_type_passed)
         exerciseDuration = findViewById(R.id.exercise_duration_passed)
@@ -35,6 +35,7 @@ class ExerciseDetailsActivity : AppCompatActivity() {
         val exerciseLocationPassed = intent.getStringExtra("Exercise Location")
         val exerciseNotesPassed = intent.getStringExtra("Exercise Notes")
 
+        // Set values based on the details passed from the previous activity
         exerciseDetailsHeading.text = "View Exercise $exerciseNumberPassed"
         exerciseType.text = "Exercise Type: $exerciseTypePassed"
         exerciseDuration.text = "Duration: $exerciseDurationPassed minutes"

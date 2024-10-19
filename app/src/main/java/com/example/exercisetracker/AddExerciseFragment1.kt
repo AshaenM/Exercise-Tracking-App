@@ -1,9 +1,6 @@
 package com.example.exercisetracker
 
-import android.Manifest
 import android.content.Context
-import android.location.Location
-import android.location.Geocoder
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -12,13 +9,9 @@ import android.widget.ArrayAdapter
 import android.widget.EditText
 import android.widget.Spinner
 import android.widget.TextView
-import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
-import com.google.android.gms.location.FusedLocationProviderClient
-import com.google.android.gms.location.LocationServices
 import java.util.Locale
-import android.content.pm.PackageManager
 import android.view.MotionEvent
 import android.widget.Button
 import android.widget.Toast
@@ -29,14 +22,16 @@ import android.view.inputmethod.InputMethodManager
 
 class AddExerciseFragment1 : Fragment() {
 
+    // UI Components
     private lateinit var exerciseTypesDropdown: Spinner
-    private lateinit var durationInput : EditText
-    private lateinit var dateInput : EditText
+    private lateinit var durationInput: EditText
+    private lateinit var dateInput: EditText
     private lateinit var locationInput: EditText
-    private lateinit var notesInput : EditText
-    private lateinit var saveButton : Button
-    private lateinit var resetButton : Button
-    private lateinit var database: ExerciseRoomDB
+    private lateinit var notesInput: EditText
+    private lateinit var saveButton: Button
+    private lateinit var resetButton: Button
+
+    // ViewModel for managing exercise data
     private val exerciseViewModel: ExerciseViewModel by viewModels {
         ExerciseViewModelFactory((requireActivity().application as ExerciseTrackerApplication).repository)
     }
@@ -46,27 +41,29 @@ class AddExerciseFragment1 : Fragment() {
         savedInstanceState: Bundle?
     ): View? {
         val view = inflater.inflate(R.layout.fragment_add_exercise, container, false)
+
+        // Initialize UI components
+        initializeUIComponents(view)
+
+        // Set touch listener to hide keyboard when touching outside input fields
         view.setOnTouchListener { v, event ->
             if (event.action == MotionEvent.ACTION_DOWN) {
-                if (durationInput.isFocused) {
-                    durationInput.clearFocus()
-                    hideKeyboard(v)
-                }
-                if (dateInput.isFocused) {
-                    dateInput.clearFocus()
-                    hideKeyboard(v)
-                }
-                if (locationInput.isFocused) {
-                    locationInput.clearFocus()
-                    hideKeyboard(v)
-                }
-                if (notesInput.isFocused) {
-                    notesInput.clearFocus()
-                    hideKeyboard(v)
-                }
+                hideKeyboardIfFocused(v)
             }
             false
         }
+
+        // Setup buttons
+        setupButtonListeners()
+
+        // Populate the exercise types dropdown
+        setupExerciseTypesDropdown()
+
+        return view
+    }
+
+    // Initialize UI components
+    private fun initializeUIComponents(view: View) {
         exerciseTypesDropdown = view.findViewById(R.id.exercise_types_dropdown)
         durationInput = view.findViewById(R.id.exercise_duration_to_update)
         dateInput = view.findViewById(R.id.date_to_update)
@@ -74,27 +71,39 @@ class AddExerciseFragment1 : Fragment() {
         locationInput = view.findViewById(R.id.location_to_update)
         saveButton = view.findViewById(R.id.update_button)
         resetButton = view.findViewById(R.id.reset_button)
-        try {
-            database = ExerciseRoomDB.getDatabase(requireContext())
-        } catch (e: Exception) {
-            e.printStackTrace()
-            Toast.makeText(requireContext(), "Failed to initialize DB: ${e.message}", Toast.LENGTH_SHORT).show()
-        }
+    }
 
-        saveButton.setOnClickListener{
-            if (validateData()){
+    // Set up button listeners
+    private fun setupButtonListeners() {
+        saveButton.setOnClickListener {
+            if (validateData()) {
                 saveData()
             }
         }
 
-        resetButton.setOnClickListener{
+        resetButton.setOnClickListener {
             resetForm()
         }
-
-        setupExerciseTypesDropdown()
-        return view
     }
 
+    // Hide keyboard if any of the input fields are focused
+    private fun hideKeyboardIfFocused(view: View) {
+        if (durationInput.isFocused) {
+            durationInput.clearFocus()
+        }
+        if (dateInput.isFocused) {
+            dateInput.clearFocus()
+        }
+        if (locationInput.isFocused) {
+            locationInput.clearFocus()
+        }
+        if (notesInput.isFocused) {
+            notesInput.clearFocus()
+        }
+        hideKeyboard(view)
+    }
+
+    // Reset the form fields
     private fun resetForm() {
         exerciseTypesDropdown.setSelection(0)
         durationInput.text.clear()
@@ -103,36 +112,38 @@ class AddExerciseFragment1 : Fragment() {
         notesInput.text.clear()
     }
 
+    // Validate input data
     private fun validateData(): Boolean {
         val selectedItem = exerciseTypesDropdown.selectedItem.toString()
-        if (selectedItem == "Select Exercise"){
-            Toast.makeText(requireContext(), "Please select an exercise type", Toast.LENGTH_SHORT).show()
+        if (selectedItem == "Select Exercise") {
+            showToast("Please select an exercise type")
             return false
         }
 
-        if (durationInput.text.isNullOrEmpty()){
-            Toast.makeText(requireContext(), "Please ensure to include the duration", Toast.LENGTH_SHORT).show()
+        if (durationInput.text.isNullOrEmpty()) {
+            showToast("Please ensure to include the duration")
             return false
         }
 
-        if (dateInput.text.isNullOrEmpty()){
-            Toast.makeText(requireContext(), "Please ensure to include the date", Toast.LENGTH_SHORT).show()
+        if (dateInput.text.isNullOrEmpty()) {
+            showToast("Please ensure to include the date")
             return false
         }
 
-        if (!isValidDate(dateInput.text.toString())){
-            Toast.makeText(requireContext(), "Please enter a valid date in DD/MM/YYYY format and before today", Toast.LENGTH_SHORT).show()
+        if (!isValidDate(dateInput.text.toString())) {
+            showToast("Please enter a valid date in DD/MM/YYYY format and before today")
             return false
         }
 
-        if (locationInput.text.isNullOrEmpty()){
-            Toast.makeText(requireContext(), "Please ensure to include the location", Toast.LENGTH_SHORT).show()
+        if (locationInput.text.isNullOrEmpty()) {
+            showToast("Please ensure to include the location")
             return false
         }
 
         return true
     }
 
+    // Check if the date is valid
     private fun isValidDate(date: String): Boolean {
         if (date.length != 10) {
             return false
@@ -144,14 +155,13 @@ class AddExerciseFragment1 : Fragment() {
         return try {
             val enteredDate: Date = dateFormat.parse(date) ?: return false
             val today = Date()
-
-            // Ensure the entered date is before today
             enteredDate.before(today)
         } catch (e: Exception) {
             false
         }
     }
 
+    // Save exercise data to the ViewModel
     private fun saveData() {
         val exercise = Exercise(
             name = exerciseTypesDropdown.selectedItem.toString(),
@@ -161,12 +171,17 @@ class AddExerciseFragment1 : Fragment() {
             notes = notesInput.text.toString()
         )
         exerciseViewModel.insert(exercise)
-        Toast.makeText(requireContext(), "Your Exercise has successfully been recorded!", Toast.LENGTH_SHORT).show()
+        showToast("Your Exercise has successfully been recorded!")
         resetForm()
     }
 
+    // Set up exercise types dropdown
     private fun setupExerciseTypesDropdown() {
-        val adapter = object : ArrayAdapter<String>(requireContext(), android.R.layout.simple_spinner_item, resources.getStringArray(R.array.exercise_types)) {
+        val adapter = object : ArrayAdapter<String>(
+            requireContext(),
+            android.R.layout.simple_spinner_item,
+            resources.getStringArray(R.array.exercise_types)
+        ) {
             override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
                 val view = super.getView(position, convertView, parent) as TextView
                 view.textSize = 24f
@@ -184,9 +199,14 @@ class AddExerciseFragment1 : Fragment() {
         exerciseTypesDropdown.adapter = adapter
     }
 
+    // Show a toast message
+    private fun showToast(message: String) {
+        Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show()
+    }
+
+    // Hide the keyboard
     private fun hideKeyboard(view: View) {
         val inputMethodManager = requireActivity().getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
         inputMethodManager.hideSoftInputFromWindow(view.windowToken, 0)
     }
-
 }

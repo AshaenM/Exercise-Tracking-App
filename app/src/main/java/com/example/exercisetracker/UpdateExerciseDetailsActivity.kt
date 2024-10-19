@@ -17,7 +17,6 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.content.ContentProviderCompat.requireContext
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.launch
@@ -44,7 +43,7 @@ class UpdateExerciseDetailsActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_update_exercise_details)
 
-        // Define your root view
+        // Root view
         val rootView = findViewById<View>(R.id.root_layout)
         rootView.setOnTouchListener { v, event ->
             if (event.action == MotionEvent.ACTION_DOWN) {
@@ -88,7 +87,7 @@ class UpdateExerciseDetailsActivity : AppCompatActivity() {
         // Set values to views
         exerciseDetailsHeading.text = "Edit Exercise $exerciseNumberPassed"
         exerciseDuration.setText(exerciseDurationPassed)
-        exerciseDate.setText(exerciseDatePassed)
+        exerciseDate.setText(exerciseDatePassed) // Manual date entry
         exerciseLocation.setText(exerciseLocationPassed)
         exerciseNotes.setText(exerciseNotesPassed)
         exerciseTypePassed?.let { setSpinnerSelection(it) }
@@ -102,7 +101,6 @@ class UpdateExerciseDetailsActivity : AppCompatActivity() {
         updateButton.setTextColor(ContextCompat.getColor(this, R.color.disabled))
         resetButton.isEnabled = false
         resetButton.setTextColor(ContextCompat.getColor(this, R.color.disabled))
-
 
         // Add TextWatchers to EditTexts
         addTextWatchers()
@@ -118,11 +116,12 @@ class UpdateExerciseDetailsActivity : AppCompatActivity() {
             }
         }
 
-        setupExerciseTypesDropdown(exerciseTypePassed ?: "")
+        // Sets up the dropdown
+        setupExerciseTypesDropdown()
 
         // Button click listeners
         updateButton.setOnClickListener {
-            if (validateData()){
+            if (validateData()) {
                 updateData()
             }
         }
@@ -135,7 +134,6 @@ class UpdateExerciseDetailsActivity : AppCompatActivity() {
             finish()
         }
     }
-
 
     // Function to add TextWatchers to EditTexts
     private fun addTextWatchers() {
@@ -166,11 +164,10 @@ class UpdateExerciseDetailsActivity : AppCompatActivity() {
         val hasChanged = originalValues.any { it.value != currentValues[it.key] }
         updateButton.isEnabled = hasChanged
         resetButton.isEnabled = hasChanged
-        if (hasChanged){
+        if (hasChanged) {
             updateButton.setTextColor(ContextCompat.getColor(this, R.color.white))
             resetButton.setTextColor(ContextCompat.getColor(this, R.color.white))
-        }
-        else{
+        } else {
             updateButton.setTextColor(ContextCompat.getColor(this, R.color.disabled))
             resetButton.setTextColor(ContextCompat.getColor(this, R.color.disabled))
         }
@@ -187,7 +184,6 @@ class UpdateExerciseDetailsActivity : AppCompatActivity() {
         updateButton.setTextColor(ContextCompat.getColor(this, R.color.disabled))
         resetButton.isEnabled = false
         resetButton.setTextColor(ContextCompat.getColor(this, R.color.disabled))
-
     }
 
     // Function to set the spinner selection
@@ -201,34 +197,27 @@ class UpdateExerciseDetailsActivity : AppCompatActivity() {
         }
     }
 
-    private fun setupExerciseTypesDropdown(selectedExerciseType: String) {
+    // Setup exercise types dropdown
+    private fun setupExerciseTypesDropdown() {
         val exerciseTypesArray = resources.getStringArray(R.array.exercise_types_update)
-
         val adapter = object : ArrayAdapter<String>(this, android.R.layout.simple_spinner_item, exerciseTypesArray) {
             override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
                 val view = super.getView(position, convertView, parent) as TextView
                 view.textSize = 24f
-                view.setTextColor(ContextCompat.getColor(this@UpdateExerciseDetailsActivity, R.color.white))
+                view.setTextColor(ContextCompat.getColor(this@UpdateExerciseDetailsActivity, R.color.white))  // Set the text color
                 return view
             }
 
             override fun getDropDownView(position: Int, convertView: View?, parent: ViewGroup): View {
                 val view = super.getDropDownView(position, convertView, parent) as TextView
-                view.textSize = 24f
+                view.textSize = 24f  // Same text size in dropdown
                 return view
             }
         }
 
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
         exerciseType.adapter = adapter
-
-        // Set the selection based on the value retrieved from the database
-        val selectedPosition = exerciseTypesArray.indexOf(selectedExerciseType)
-        if (selectedPosition >= 0) {
-            exerciseType.setSelection(selectedPosition)
-        }
     }
-
 
     // Function to hide the keyboard
     private fun hideKeyboard(view: View) {
@@ -244,13 +233,16 @@ class UpdateExerciseDetailsActivity : AppCompatActivity() {
         exerciseNotes.clearFocus()
     }
 
-    private fun validateData(): Boolean{
-        if (exerciseDuration.getText().toString().isNotEmpty() || exerciseDate.getText().toString().isNotEmpty() || exerciseLocation.getText().toString().isNotEmpty()){
+    // Check for empty fields
+    private fun validateData(): Boolean {
+        if (exerciseDuration.text.toString().isNotEmpty() && exerciseDate.text.toString().isNotEmpty() && exerciseLocation.text.toString().isNotEmpty()) {
             return true
         }
+        Toast.makeText(this, "Please fill all fields", Toast.LENGTH_SHORT).show()
         return false
     }
 
+    // Updates any data that was changed
     private fun updateData() {
         val updatedExercise = Exercise(
             id = exerciseID,
@@ -261,7 +253,7 @@ class UpdateExerciseDetailsActivity : AppCompatActivity() {
             notes = exerciseNotes.text.toString()
         )
         lifecycleScope.launch {
-            exerciseViewModel.update(updatedExercise) // Update the exercise in the ViewModel
+            exerciseViewModel.update(updatedExercise)
             Toast.makeText(this@UpdateExerciseDetailsActivity, "Exercise updated successfully!", Toast.LENGTH_SHORT).show()
             finish()
         }

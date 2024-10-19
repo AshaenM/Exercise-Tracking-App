@@ -53,6 +53,7 @@ class StatisticsFragment : Fragment() {
         return view
     }
 
+    // Get the last seven days inclusive of today
     private fun getLastSevenDaysRange(): Pair<String, String> {
         val dateFormatter = DateTimeFormatter.ofPattern("dd/MM/yyyy")
         val today = LocalDate.now()
@@ -64,6 +65,7 @@ class StatisticsFragment : Fragment() {
         return Pair(startDate, endDate)
     }
 
+    // Filter exercise data for the range specified
     private fun filterExercisesFromLastSevenDays(exercises: List<Exercise>, startDate: String, endDate: String): List<Exercise> {
         val dateFormatter = DateTimeFormatter.ofPattern("dd/MM/yyyy")
         val start = LocalDate.parse(startDate, dateFormatter)
@@ -75,6 +77,7 @@ class StatisticsFragment : Fragment() {
         }
     }
 
+    // Update statistics fields in the UI
     private fun updateStatistics(exercises: List<Exercise>) {
         val totalRunsCount = exercises.count { it.name == "Run" }
         val totalRunDurationSum = exercises.filter { it.name == "Run" }.sumOf { it.duration.toInt() }
